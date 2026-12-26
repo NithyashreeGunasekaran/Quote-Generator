@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>QuoteBloom — A little more sunshine.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Colourful background -->
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+    <div class="orb orb-four"></div>
+
+    <div class="page">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <a href="/" class="brand">
+
+                <span class="brand-icon">✿</span>
+
+                quote<span>bloom.</span>
+
+            </a>
+
+            <a href="#history" class="nav-link">
+                My collection ↗
+            </a>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="little-label">
+                    <span class="dot"></span>
+                    GOOD THOUGHTS. GOOD DAYS.
+                </div>
+
+                <h1>
+
+                    A little more
+
+                    <span>sunshine.</span>
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Beautiful words for the messy,
+                    magical, in-between moments of life.
+
+                </p>
+
+            </div>
+
+            <div class="hero-decoration">
+
+                <span class="big-star">✳</span>
+
+                <span class="small-star">✦</span>
+
+                <span class="tiny-star">✧</span>
+
+                <span class="decoration-text">
+                    grow through
+                    what you go through.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUOTE CARD -->
+        <section class="quote-section">
+
+            <div class="section-top">
+
+                <span>
+                    01 / A MOMENT OF INSPIRATION
+                </span>
+
+                <span>
+                    MADE FOR CURIOUS MINDS ✷
+                </span>
+
+            </div>
+
+            <div class="quote-card">
+
+                <div class="card-top">
+
+                    <div class="quote-tag">
+
+                        <span>✦</span>
+                        THE DAILY LITTLE THING
+
+                    </div>
+
+                    <div class="card-number">
+                        GOOD VIBES ONLY ♡
+                    </div>
+
+                </div>
+
+                <div class="quote-mark">“</div>
+
+                {% if current %}
+
+                    <h2 class="quote-text" id="quoteText">
+                        {{ current['quote'] }}
+                    </h2>
+
+                    <p class="author" id="quoteAuthor">
+                        — {{ current['author'] }}
+                    </p>
+
+                {% else %}
+
+                    <h2 class="quote-text" id="quoteText">
+                        Wherever life plants you,
+                        bloom with grace.
+                    </h2>
+
+                    <p class="author" id="quoteAuthor">
+                        — A little reminder
+                    </p>
+
+                {% endif %}
+
+                <div class="card-bottom">
+
+                    <form action="{{ url_for('generate') }}"
+                          method="POST">
+
+                        <button class="generate-btn"
+                                type="submit">
+
+                            <span>Surprise me!</span>
+
+                            <span class="arrow">↗</span>
+
+                        </button>
+
+                    </form>
+
+                    <div class="utility-buttons">
+
+                        <button class="utility-btn"
+                                type="button"
+                                onclick="copyQuote()"
+                                title="Copy quote">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect x="8" y="8"
+                                      width="13" height="13"
+                                      rx="2"/>
+
+                                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+
+                            </svg>
+
+                        </button>
+
+                        <button class="utility-btn"
+                                type="button"
+                                onclick="shareQuote()"
+                                title="Share quote">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <circle cx="18" cy="5" r="3"/>
+
+                                <circle cx="6" cy="12" r="3"/>
+
+                                <circle cx="18" cy="19" r="3"/>
+
+                                <path d="M8.6 13.5l6.8 4"/>
+
+                                <path d="M15.4 6.5l-6.8 4"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <span class="card-flower">✿</span>
+
+            </div>
+
+            <!-- Messages -->
+
+            {% with messages =
+                get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="message {{ category }}"
+                         role="status">
+
+                        ✦ {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+            <div id="copyMessage" class="copy-message"></div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-card pink">
+
+                <span class="stat-icon">♡</span>
+
+                <div>
+
+                    <strong>{{ total }}</strong>
+
+                    <p>Little gems collected</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card yellow">
+
+                <span class="stat-icon">✷</span>
+
+                <div>
+
+                    <strong>10</strong>
+
+                    <p>Recent memories</p>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card mint">
+
+                <span class="stat-icon">✦</span>
+
+                <div>
+
+                    <strong>∞</strong>
+
+                    <p>Reasons to keep going</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY SECTION -->
+        <section class="history-section" id="history">
+
+            <div class="history-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        02 / THE GOOD STUFF
+                    </p>
+
+                    <h2>
+
+                        Little things
+
+                        <span>worth keeping.</span>
+
+                    </h2>
+
+                    <p class="history-subtitle">
+                        Your latest 10 moments of inspiration.
+                    </p>
+
+                </div>
+
+                <div class="history-flower">✿</div>
+
+            </div>
+
+            <div class="history-grid">
+
+                {% for item in history %}
+
+                    <article class="history-card">
+
+                        <div class="history-card-top">
+
+                            <span class="history-index">
+
+                                #{{ "%02d"|format(loop.index) }}
+
+                            </span>
+
+                            <span class="history-star">
+                                ✦
+                            </span>
+
+                        </div>
+
+                        <p class="history-quote">
+
+                            “{{ item['quote'] }}”
+
+                        </p>
+
+                        <div class="history-bottom">
+
+                            <span class="history-author">
+
+                                — {{ item['author'] }}
+
+                            </span>
+
+                            <time>
+
+                                {{ item['fetched_at'] }} UTC
+
+                            </time>
+
+                        </div>
+
+                    </article>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <span>✧</span>
+
+                        <h3>Nothing blooming yet.</h3>
+
+                        <p>
+
+                            Generate your first quote and
+                            start your colourful collection.
+
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div>
+
+                <a href="/" class="brand">
+
+                    <span class="brand-icon">✿</span>
+
+                    quote<span>bloom.</span>
+
+                </a>
+
+                <p>
+                    A tiny corner of the internet
+                    for brighter thoughts.
+                </p>
+
+            </div>
+
+            <div class="footer-right">
+
+                <span>MADE OF GOOD THOUGHTS ✦</span>
+
+                <span>© QuoteBloom</span>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- COPY AND SHARE SCRIPT -->
+
+    <script>
+
+        function getQuote() {
+
+            const quote =
+                document.getElementById("quoteText")
+                .innerText.trim();
+
+            const author =
+                document.getElementById("quoteAuthor")
+                .innerText.trim();
+
+            return quote + "\n" + author;
+        }
+
+
+        function showMessage(message) {
+
+            const box =
+                document.getElementById("copyMessage");
+
+            box.innerText = message;
+
+            setTimeout(() => {
+                box.innerText = "";
+            }, 2500);
+        }
+
+
+        async function copyQuote() {
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    getQuote()
+                );
+
+                showMessage("Quote copied! ♡");
+
+            } catch (error) {
+
+                showMessage("Unable to copy the quote.");
+
+            }
+        }
+
+
+        async function shareQuote() {
+
+            const text = getQuote();
+
+            try {
+
+                if (navigator.share) {
+
+                    await navigator.share({
+                        title: "QuoteBloom",
+                        text: text
+                    });
+
+                } else {
+
+                    await navigator.clipboard.writeText(text);
+
+                    showMessage(
+                        "Quote copied — ready to share! ✦"
+                    );
+                }
+
+            } catch (error) {
+
+                if (error.name !== "AbortError") {
+
+                    showMessage(
+                        "Unable to share the quote."
+                    );
+                }
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
